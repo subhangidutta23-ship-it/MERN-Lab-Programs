@@ -1,0 +1,34 @@
+import { MongoClient } from "mongodb";
+import fs from "fs";
+
+const url = "mongodb://localhost:27017";
+
+const insert = JSON.parse(
+    fs.readFileSync("data.json")
+);
+
+const client = new MongoClient(url);
+
+async function run() {
+    await client.connect();
+
+    console.log("Connected successfully");
+
+    const db = client.db("usermanaged");
+
+    const collection =
+        db.collection("transactions");
+
+    await collection.drop().catch(() => {});
+
+    const result =
+        await collection.insertMany(insert);
+
+    console.log(
+        `Inserted ${result.insertedCount} collection`
+    );
+
+    client.close();
+}
+
+run();

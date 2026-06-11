@@ -1,0 +1,15 @@
+{
+  "name": "prg1",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "insert.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "mongodb": "^7.3.0"
+  }
+}
